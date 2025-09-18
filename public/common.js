@@ -171,14 +171,14 @@ function paintMaze(maze){
  // Set camera position
  var free1=0,free2=0;
  while(maze[free1][free2] != 1){
-   free1++;
-   if(free1 >= maze_height){
+  free1++;
+  if(free1 >= maze_height){
      free1 = 0;
      free2++;
-   }
+  }
  }
  var cam = document.getElementById('camera');
- cam.setAttribute('position',(3*(free2-(maze_width-1)*.5))+' 1.6 '+(3*(free1-(maze_height-1)*.5)));
+//  cam.setAttribute('position',(3*(free2-(maze_width-1)*.5))+' 1.6 '+(3*(free1-(maze_height-1)*.5)));
 
  // Print instructions
  var plane_instructions = document.createElement("a-box");
