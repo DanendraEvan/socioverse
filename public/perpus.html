@@ -3,27 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <title>Sosio Metaverse - Perpustakaan</title>
-  <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
   
-  <!-- Pakai hanya satu versi A-Frame -->
   <script src="https://aframe.io/releases/1.7.1/aframe.min.js"></script>
 
-  <!-- Lib pendukung -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.8.1/socket.io.min.js"></script>
   <script src="/easyrtc/easyrtc.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/networked-aframe@0.14.0/dist/networked-aframe.min.js"></script>
   <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-extras@7.5.4/dist/aframe-extras.min.js"></script>
-  <script
-    src="https://cdn.jsdelivr.net/npm/aframe-environment-component@1.5.0/dist/aframe-environment-component.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/aframe-environment-component@1.5.0/dist/aframe-environment-component.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@fern-solutions/aframe-mirror@1.1.1/dist/mirror.umd.min.js"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/c-frame/aframe-cursor-teleport@1.6.0/dist/aframe-cursor-teleport-component.min.js"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/AdaRoseCannon/aframe-xr-boilerplate@bca4792/simple-navmesh-constraint.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/c-frame/aframe-cursor-teleport@1.6.0/dist/aframe-cursor-teleport-component.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/AdaRoseCannon/aframe-xr-boilerplate@bca4792/simple-navmesh-constraint.js"></script>
   <script src="/dist/components.js"></script>
-  <script
-    src="https://cdn.jsdelivr.net/gh/editvr/aframe-dialog-popup-component/dist/aframe-dialog-popup-component.min.js"></script>
-  <script defer src="/dist/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/gh/editvr/aframe-dialog-popup-component/dist/aframe-dialog-popup-component.min.js"></script>
+  
   <style>
     body { margin: 0; }
     #hud {
@@ -47,8 +40,7 @@
   <button id="toggleMusic">🔊 Music (Klik On/Off)  </button>
 </div>
 
-
-  <a-scene networked-scene="connectOnLoad: false; room: pabrik; debug: true; adapter: wseasyrtc;"
+  <a-scene 
            shadow="type: pcfsoft"
            gltf-model="meshoptDecoderPath:https://unpkg.com/meshoptimizer@0.19.0/meshopt_decoder.js"
            raycaster="far: 10; objects: .clickable"

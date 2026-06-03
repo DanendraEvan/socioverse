@@ -46,15 +46,30 @@ const addToChat = (entry: LogEntry) => {
 };
 
 const sendMessage = (text: string, name: string) => {
+  if (typeof NAF === 'undefined' || !NAF?.clientId) return;
   const entry: ChatMessage = { type: 'chat', text: text, name: name, fromClientId: NAF.clientId };
   addToChat(entry);
   NAF.connection.broadcastDataGuaranteed('chat', entry);
 };
 
-NAF.connection.subscribeToDataChannel('chat', (senderId, dataType, data, targetId) => {
-  // append the data.text to the message log and data.name as username
-  addToChat(data as LogEntry);
-});
+/** Jangan panggil NAF di level modul — kalau NAF belum ada, seluruh ui.js gagal load dan layar Enter hilang. */
+function subscribeChatChannel(attempts = 0) {
+  if (typeof NAF !== 'undefined' && NAF?.connection?.subscribeToDataChannel) {
+    NAF.connection.subscribeToDataChannel('chat', (_senderId, _dataType, data, _targetId) => {
+      addToChat(data as LogEntry);
+    });
+    return;
+  }
+  if (attempts < 80) {
+    setTimeout(() => subscribeChatChannel(attempts + 1), 50);
+  } else {
+    console.warn(
+      '[NAF UI] Chat tidak terhubung (NAF tidak tersedia). Pastikan script networked-aframe dimuat sebelum /dist/ui.js.',
+    );
+  }
+}
+
+subscribeChatChannel();
 
 interface ChatMessageProps {
   entry: LogEntry;

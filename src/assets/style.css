@@ -3,6 +3,25 @@
 @import 'tailwindcss/utilities';
 @import './colors.css';
 
+/* Turunkan stacking scene agar #naf-ui-root selalu di atas kanvas WebGL */
+a-scene {
+  z-index: 1;
+  position: relative;
+}
+
+/* Di atas kanvas A-Frame (scene fullscreen menutupi sibling tanpa z-index tinggi) */
+#naf-ui-root {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+}
+
+/* Hanya layar Enter/Settings yang menangkap klik; bilah bawah pakai pointer-events dari .naf-bar */
+#naf-ui-root .naf-centered-fullscreen {
+  pointer-events: auto;
+}
+
 @layer base {
   input,
   textarea,
@@ -109,8 +128,9 @@
     @apply counter border-red-600 bg-red-600 text-white;
   }
 
+  /* Di atas loader HTML (mis. index1 #loader z-index 9999) supaya Enter/pilih avatar tetap terlihat */
   .naf-centered-fullscreen {
-    @apply bg-panel absolute inset-0 z-10 flex flex-col items-center justify-center gap-2;
+    @apply bg-panel absolute inset-0 z-[10050] flex flex-col items-center justify-center gap-2;
   }
 
   .naf-bar {

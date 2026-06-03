@@ -13,7 +13,10 @@ function eventsBind(component, events) {
   }
 }
 
-AFRAME.registerSystem('video', {
+if (typeof AFRAME === 'undefined') {
+  console.warn('[NAF UI] AFRAME tidak ada — sistem video dilewati.');
+} else {
+  AFRAME.registerSystem('video', {
   init() {
     eventsBind(this, this.events);
     this.eventsAttach();
@@ -73,3 +76,4 @@ AFRAME.registerSystem('video', {
     // There is no way to properly remove listeners when removing the system or scene
   },
 });
+}

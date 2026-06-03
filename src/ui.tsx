@@ -179,6 +179,7 @@ const App = () => {
     if (avatarSrc()) {
       setAvatarLoading(true);
       const rig = document.getElementById('rig');
+      if (!rig) return;
       // @ts-ignore
       rig.setAttribute('player-info', {
         avatarSrc: avatarSrc(),
@@ -204,5 +205,6 @@ const App = () => {
 };
 
 const root = document.createElement('div');
+root.id = 'naf-ui-root';
 document.body.appendChild(root);
 render(() => <App />, root);

@@ -2,6 +2,7 @@
 import { Component, Show, createEffect, createSignal, onMount } from 'solid-js';
 
 const randomColor = () => {
+  if (typeof THREE === 'undefined') return '#88ccff';
   // @ts-ignore
   return '#' + new THREE.Color(Math.random(), Math.random(), Math.random()).getHexString();
 };
